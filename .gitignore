@@ -12,3 +12,4 @@ bible-reading-plans.zip
 /vendor/
 /node_modules/
 .wp-env.override.json
+opencode.json
