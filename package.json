@@ -1,8 +1,11 @@
 {
   "devDependencies": {
-    "@wordpress/env": "^11.16.0"
+    "@wordpress/env": "^12.4.1"
   },
   "overrides": {
-    "adm-zip": "^0.6.0"
+    "adm-zip": "^0.6.1",
+    "cross-spawn": "^7.1.2",
+    "qs": "^6.17.2",
+    "rimraf": "^6.1.6"
   }
 }
