@@ -5,7 +5,7 @@ Requires at least: 4.6
 Tested up to: 7.1.2
 Requires PHP: 5.6
 Tested up to PHP: 8.3
-Stable tag: 3.0.14
+Stable tag: 3.0.15
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -156,6 +156,10 @@ NOTE THAT THE COPYRIGHT NOTICE FROM THE SOURCE OF THE TEXT MUST BE KEPT ON THE P
 7. Sample result for page of a reading plan in French with audio.
 
 == Upgrade Notice ==
+
+= 3.0.15
+
+Fix existing reading plans for single chapter books, primarily Back to the Bible
 
 = 3.0.14
 
