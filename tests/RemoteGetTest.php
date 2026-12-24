@@ -188,6 +188,90 @@ final class RemoteGetTest extends TestCase
         $this->assertStringContainsString('Matthew',     $urls[1]);
     }
 
+    /**
+     * The Back to the Bible plan's one-chapter-book readings (Obadiah,
+     * Philemon, Jude, 2 John, 3 John) must resolve to whole chapters. Some
+     * previously had empty verse ranges or verse_end=1, producing invalid or
+     * single-verse ABS URLs.
+     */
+    public function testBackToTheBibleOneChapterReadingsResolveWholeChapterInAbs(): void
+    {
+        $reading_plan = null;
+        include dirname(__DIR__) . '/includes/plans/back-to-the-bible-chronological.php';
+        $this->assertIsArray($reading_plan,
+            "Failed to load Back to the Bible plan");
+
+        $absPlan = $this->helper->callConvertDbp4PlanToAbsPlan($reading_plan);
+
+        $expected = [
+            '07-01' => ['OBA.1.1-OBA.1.999'],
+            '12-15' => ['PHM.1.1-PHM.1.999'],
+            '12-25' => ['JUD.1.1-JUD.1.999'],
+            '12-27' => ['2JN.1.1-2JN.1.999', '3JN.1.1-3JN.1.999'],
+        ];
+
+        foreach ($expected as $date => $expectedRanges) {
+            $actualRanges = [];
+            foreach ($absPlan[$date] as $reading) {
+                foreach ($reading['verses'] as $verse) {
+                    $actualRanges[] = $verse;
+                }
+            }
+            foreach ($expectedRanges as $expectedRange) {
+                $this->assertContains($expectedRange, $actualRanges,
+                    "Date $date is missing whole-chapter ABS range $expectedRange; got: "
+                    . implode(', ', $actualRanges));
+            }
+        }
+    }
+
+    /**
+     * Any whole-chapter reading from a one-chapter book in the bundled plans
+     * must use the 1..999 whole-chapter range.
+     */
+    public function testBundledPlansUseWholeChapterRangesForOneChapterBooks(): void
+    {
+        $oneChapterBookCodes = ['OBA', 'PHM', '2JN', '3JN', 'JUD', 'SUS', 'BEL', 'S3Y', 'MAN', 'PAZ', 'LJE'];
+        $planFiles = glob(dirname(__DIR__) . '/includes/plans/*.php') ?: [];
+        $this->assertNotEmpty($planFiles, 'No bundled reading plan files found');
+
+        foreach ($planFiles as $planFile) {
+            $reading_plan = null;
+            include $planFile;
+            if (!is_array($reading_plan)) {
+                continue;
+            }
+            $planName = basename($planFile);
+            foreach ($reading_plan as $date => $readings) {
+                if (!is_array($readings)) {
+                    continue;
+                }
+                foreach ($readings as $reading) {
+                    if (!isset($reading['passage'], $reading['verses']) || !is_array($reading['verses'])) {
+                        continue;
+                    }
+                    $passage = $reading['passage'];
+                    // Skip explicit partial readings such as "Jude 1:1" or "Obadiah 1-14".
+                    if (strpos($passage, ':') !== false || preg_match('/\d\s*-\s*\d/', $passage)) {
+                        continue;
+                    }
+                    foreach ($reading['verses'] as $verse) {
+                        if (!preg_match('|^([A-Z0-9]+)/(\d+)\?verse_start=(\d*)&verse_end=(\d*)$|', $verse, $matches)) {
+                            continue;
+                        }
+                        if (!in_array($matches[1], $oneChapterBookCodes, true)) {
+                            continue;
+                        }
+                        $this->assertSame('1', $matches[3],
+                            "$planName $date '$passage' should start at verse 1, got '$verse'");
+                        $this->assertSame('999', $matches[4],
+                            "$planName $date '$passage' should end at verse 999, got '$verse'");
+                    }
+                }
+            }
+        }
+    }
+
     // =========================================================================
     // DBP remote-get tests — requires BRP_DBP_KEY
     // =========================================================================

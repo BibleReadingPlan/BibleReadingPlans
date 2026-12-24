@@ -12236,7 +12236,7 @@ $reading_plan = array (
       'passage' => '2John',
       'verses' => 
       array (
-        0 => '2JN/1?verse_start=36&verse_end=36',
+        0 => '2JN/1?verse_start=1&verse_end=999',
       ),
     ),
   ),
@@ -12271,7 +12271,7 @@ $reading_plan = array (
       'passage' => '3John',
       'verses' => 
       array (
-        0 => '3JN/1?verse_start=38&verse_end=38',
+        0 => '3JN/1?verse_start=1&verse_end=999',
       ),
     ),
   ),
@@ -12307,7 +12307,7 @@ $reading_plan = array (
       'passage' => 'Jude',
       'verses' => 
       array (
-        0 => 'JUD/1?verse_start=39&verse_end=39',
+        0 => 'JUD/1?verse_start=1&verse_end=999',
       ),
     ),
   ),

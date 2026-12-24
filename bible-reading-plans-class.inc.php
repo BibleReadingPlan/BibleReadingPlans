@@ -2183,6 +2183,14 @@ EOS;
 		list($verse_start_stmnt, $verse_end_stmnt)	= explode('&', $verses);
 		list($tmp, $verse_start)					= explode('=', $verse_start_stmnt);
 		list($tmp, $verse_end)						= explode('=', $verse_end_stmnt);
+		// Treat an unspecified verse range as the whole chapter so malformed
+		// DBP queries (verse_start=&verse_end=) still produce a valid ABS URL.
+		if ('' === $verse_start) {
+			$verse_start = 1;
+		}
+		if ('' === $verse_end) {
+			$verse_end = $this->end_verse ?: 999;
+		}
 		$abs_url_end								= $book_code.'.'.$chapter.'.'.$verse_start.'-'.$book_code.'.'.$chapter.'.'.$verse_end;
 		return $abs_url_end;
 	}

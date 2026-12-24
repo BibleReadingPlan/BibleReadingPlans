@@ -3021,7 +3021,7 @@ $reading_plan = array (
       'passage' => 'Obadiah 1',
       'verses' => 
       array (
-        0 => 'OBA/1?verse_start=&verse_end=',
+        0 => 'OBA/1?verse_start=1&verse_end=999',
       ),
     ),
     1 => 
@@ -5586,7 +5586,7 @@ $reading_plan = array (
       'passage' => 'Philemon 1',
       'verses' => 
       array (
-        0 => 'PHM/1?verse_start=1&verse_end=1',
+        0 => 'PHM/1?verse_start=1&verse_end=999',
       ),
     ),
   ),
@@ -5738,7 +5738,7 @@ $reading_plan = array (
       'passage' => 'Jude 1',
       'verses' => 
       array (
-        0 => 'JUD/1?verse_start=1&verse_end=1',
+        0 => 'JUD/1?verse_start=1&verse_end=999',
       ),
     ),
   ),
@@ -5764,15 +5764,15 @@ $reading_plan = array (
       'passage' => '2 John 1',
       'verses' => 
       array (
-        0 => '2JN/1?verse_start=&verse_end=',
+        0 => '2JN/1?verse_start=1&verse_end=999',
       ),
     ),
     1 => 
     array (
-      'passage' => '3John 1',
+      'passage' => '3 John 1',
       'verses' => 
       array (
-        0 => '3JN/1?verse_start=1&verse_end=1',
+        0 => '3JN/1?verse_start=1&verse_end=999',
       ),
     ),
   ),
